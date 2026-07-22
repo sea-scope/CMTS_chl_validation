@@ -3,10 +3,12 @@
 Is the interannual decline in CMTS (DMC-2) CTD-fluorescence top-50 m chlorophyll
 real, or an artifact of the instrumentation changing over the record?
 
-**Short answer: overwhelmingly an artifact.** Fluorescence sensitivity differs
-~5-fold between the CTDs used across the record. Corrected against extracted
-water-bottle chlorophyll, and cross-checked against satellite ocean colour, the
-chlorophyll signal is approximately flat.
+**Short answer: two separable things are true.** Most of the apparent
+whole-record decline is an **instrument artifact** — fluorescence sensitivity
+differs ~5-fold between the CTDs used, and the raw record's −67% is dominated by
+the 2012/13 changeover. **But a real decline did occur from 2009 to 2012**: it is
+present in extracted water-bottle chlorophyll, within season, and does not
+involve the fluorometer at all.
 
 **[FINDINGS.md](FINDINGS.md)** is the summary of results. Methods, data sources
 and full caveats are in **[METHODS.md](METHODS.md)**.
