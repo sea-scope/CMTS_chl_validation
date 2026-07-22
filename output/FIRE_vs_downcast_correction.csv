@@ -1,0 +1,4 @@
+"instrument","n_down","corr_downcast","n_fire","corr_fire","ratio_fire_over_down","pct_diff"
+"Bowditch_rosette",15,1.21109103582749,6,1.26825093222443,1.04719702706567,4.7197027065671
+"IraC_rosette",73,1.34169538263329,46,1.16957693513356,0.871715704080367,-12.8284295919633
+"Runge_ctd",148,0.266598427255084,NA,NA,NA,NA

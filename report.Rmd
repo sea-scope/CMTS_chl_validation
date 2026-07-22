@@ -1,0 +1,148 @@
+---
+title: "CMTS (DMC-2) Chlorophyll — Is the CTD Decline Real?"
+date: "`r format(Sys.Date())`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    df_print: kable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 9, fig.height = 5, dpi = 110)
+# Run the whole pipeline quietly; all objects land in this environment.
+invisible(capture.output(suppressMessages({
+  for (m in c("R/00_config.R","R/01_load_data.R","R/02_A2_bottle_ctd_matchup.R",
+              "R/03_B1_satellite_gam.R","R/05_C1_phaeopigment.R",
+              "R/06_C2_size_fractions.R","R/08_seasonal_trends.R",
+              "R/09_ctd_correction.R","R/10_bottlefire_check.R",
+              "R/11_instrument_contrast.R","R/99_summary.R")) source(m)
+})))
+```
+
+## The question
+
+The CMTS (DMC-2) CTD-fluorescence record shows a large interannual **decline** in
+top-50 m chlorophyll. Is it real, or an artifact of the CTD changing over the
+record? We calibrate the fluorometer against **extracted water-bottle chl**, and
+cross-check the trend against **satellite ocean colour**.
+
+Interannual statements come from **seasonal GAMs** (fitted within a season and
+evaluated at a fixed mid-season day), because sampling day-of-year has drifted
+toward summer in recent years — raw annual means would confound that drift with a
+real trend.
+
+## Bottom line
+
+```{r}
+if (exists("inst_corr")) knitr::kable(inst_corr, digits = 3,
+  caption = "Correction applied to each instrument's fluorescence (x fluorescence).")
+if (exists("corr_paired")) knitr::kable(
+  corr_paired[, c("instrument","n_paired","corr_down_paired","corr_fire_paired","pct_diff")],
+  digits = 3,
+  caption = "Validation: correction re-derived from bottle-fire data, same samples.")
+if (exists("inst_contrast")) knitr::kable(
+  inst_contrast[, c("series","delta_log10","pct_change")], digits = 3,
+  caption = "Early vs recent bottle window, deseasonalised.")
+```
+
+## A2 — Is the fluorometer's sensitivity instrument-specific?
+
+`ratio = bottle chl / CTD fluorescence` for each matched pair. Bottle samples are
+matched to the mean CTD fluorescence within ±1 m of the bottle depth.
+
+```{r}
+knitr::kable(a2_by_instrument, digits = 3, caption = "Calibration by instrument.")
+knitr::kable(a2_window_sens, digits = 3,
+  caption = "Sensitivity: +/-1 m depth window vs single nearest bin.")
+knitr::kable(a2_by_year, digits = 3, caption = "Calibration by year.")
+```
+
+```{r fig.height=4.5}
+p_a2_scatter
+p_a2_depth
+p_a2_resid
+```
+
+## The correction
+
+The correction for a group is the **geometric mean** of its ratios; apply as
+`fluorescence * correction`. Levels, most local first: `corr_instrument_year`
+(only where n ≥ `r PARAMS$corr_min_n`) → `corr_instrument` → `corr_trend`.
+Written to `output/CTD_fluor_correction_by_cast.csv` (per cast, join by Date) and
+`output/CTD_corrected_fluorescence.csv` (per observation).
+
+```{r fig.height=4.5}
+p_corr_box_inst
+p_corr_box_instyr
+p_corr_ts
+```
+
+## Bottle-fire cross-check (rosettes, 2018–2025)
+
+The CTD file is the **downcast**; Niskins fire on the **upcast**, minutes later.
+The Sea-Bird `.bl` records give CTD data from the seconds around each firing —
+the water the bottle actually sampled. Agreement validates the downcast matchup.
+
+```{r fig.height=4.5}
+if (exists("p_fire_fluor") && !is.null(p_fire_fluor)) p_fire_fluor
+if (exists("p_fire_corr")) p_fire_corr
+```
+
+## Interannual change by season
+
+Spring / summer / fall-winter year-trends. Points coloured by the instrument in
+use. The CTD panels appear raw and under each correction scheme.
+
+```{r fig.height=4}
+for (p in season_plots) print(p)
+for (p in season_corr_plots) print(p)
+```
+
+```{r}
+if (exists("season_summary")) knitr::kable(
+  season_summary[, c("series","season","yr_from","yr_to","pct_change","direction")],
+  digits = 1, caption = "Change across each fitted seasonal trend.")
+```
+
+## Early vs recent bottle window
+
+Restricted to the years with bottle data, deseasonalised, framed by instrument.
+
+```{r fig.height=6}
+if (exists("p_inst_contrast")) p_inst_contrast
+```
+
+## B1 — Satellite (independent, 1998–2024)
+
+```{r fig.height=4.5}
+p_sat_clim
+p_sat_year
+```
+
+## C1 — Phaeopigment (grazing / senescence)
+
+```{r fig.height=4.5}
+p_c1_season
+p_c1_year
+if (exists("c1_fluor_test") && !is.null(c1_fluor_test))
+  knitr::kable(c1_fluor_test, digits = 3,
+               caption = "Does chl+phaeo predict CTD fluorescence better than chl alone?")
+```
+
+## C2 — Size structure (community)
+
+A size fraction cannot exceed the GF/F total; pairs that break that nesting are
+dropped rather than clamped.
+
+```{r fig.height=4.5}
+if (exists("c2_qc")) knitr::kable(c2_qc, caption = "Size-fraction nesting QC.")
+if (exists("p_c2_time")) p_c2_time
+if (exists("p_c2_season")) p_c2_season
+```
+
+---
+
+*Generated from `report.Rmd`. Methods, data sources and findings: `METHODS.md`.*

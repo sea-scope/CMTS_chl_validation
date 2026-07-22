@@ -1,0 +1,22 @@
+# Source data is NOT in this repository. It lives in OneDrive/Dropbox and is
+# referenced by absolute path in R/00_config.R. No data file sits inside the
+# project folder - keep it that way rather than relying on ignore rules.
+#
+# output/ IS tracked: results are versioned alongside the code that made them.
+
+# ---- R / RStudio session cruft ----------------------------------------------
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# ---- knitr / rmarkdown build artefacts --------------------------------------
+report_files/
+report_cache/
+*_files/
+*_cache/
+
+# ---- OS ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
