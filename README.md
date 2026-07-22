@@ -8,8 +8,8 @@ real, or an artifact of the instrumentation changing over the record?
 water-bottle chlorophyll, and cross-checked against satellite ocean colour, the
 chlorophyll signal is approximately flat.
 
-Full write-up — methods, data sources, findings and caveats — is in
-**[METHODS.md](METHODS.md)**.
+**[FINDINGS.md](FINDINGS.md)** is the summary of results. Methods, data sources
+and full caveats are in **[METHODS.md](METHODS.md)**.
 
 ## Run it
 

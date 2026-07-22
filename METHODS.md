@@ -7,10 +7,12 @@ are pooled throughout.
 decline in top-50 m chlorophyll. Is it a real change in chlorophyll, or an
 artifact of the instrumentation and sampling changing over the record?
 
-**Answer, in one line:** the decline is **overwhelmingly an instrument artifact**.
-Fluorescence sensitivity differs ~5-fold between the CTDs used over the record;
-once that is corrected, extracted bottle chlorophyll and satellite ocean colour
-both show approximately flat-to-slightly-rising chlorophyll.
+**Answer, in one line:** most of the apparent whole-record decline is an
+**instrument artifact** (fluorescence sensitivity differs ~5-fold between the
+CTDs used), **but a real decline did occur from 2009 to 2012** — it is present in
+extracted bottle chlorophyll, within season, and does not involve the fluorometer.
+
+See **[FINDINGS.md](FINDINGS.md)** for the summary; this file documents how.
 
 ---
 
@@ -171,8 +173,17 @@ Over the bottle windows, deseasonalised (module 11):
 | Bottle chl max | −10% |
 | Satellite surface | **+11%** |
 
-The only series showing a large decline is raw fluorescence. Extracted chl is
-flat to slightly up; satellite is up.
+The only series showing a large decline *across the whole record* is raw
+fluorescence.
+
+**However, these are window MEANS and they hide structure inside the early
+window.** Resolved year by year and within season, bottle chl declines sharply
+2009 → 2012 (fall/winter: 3.18, 0.68, 0.53, 0.45 µg/L with n = 48, 94, 77, 12;
+spring and summer both decline 2010 → 2011). That is a real change in extracted
+chlorophyll, independent of the fluorometer. An earlier draft of this document
+described the bottles as "flat" on the strength of the window means alone; that
+was wrong, and window contrasts should not be used to characterise trajectory
+within a window.
 
 ### 3.4 The residual decline is unanchored early years
 
