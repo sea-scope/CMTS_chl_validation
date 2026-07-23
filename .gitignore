@@ -16,6 +16,10 @@ report_cache/
 *_files/
 *_cache/
 
+# ---- Office lock/temp files (created while a workbook is open) --------------
+~$*
+*.tmp
+
 # ---- OS ---------------------------------------------------------------------
 .DS_Store
 Thumbs.db
