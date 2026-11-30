@@ -1,5 +1,14 @@
 # CMTS Chlorophyll Validation
 
+> **Needs a fix (found 2026-11-30): the satellite series is from the wrong location.**
+> `cmts_raw_1999_2025.csv` was extracted at 43.75 N, 68.481 W, about 80 km east of
+> CMTS (43.7448 N, 69.5117 W); the longitude in the download script was wrong. The
+> satellite comparison (module B1, `03_B1_satellite_gam.R`) and the satellite
+> statements in FINDINGS.md and METHODS.md rest on that offshore point. To fix:
+> re-pull at the station coordinates (`gom-utils/data_pull/erddap_chl_station_daily.R`
+> has the corrected coordinates), point `settings.R` at the new file, rerun, and
+> revise the satellite text. Bottle and CTD results are not affected.
+
 Is the interannual decline in CMTS (DMC-2) CTD-fluorescence top-50 m chlorophyll
 real, or an artifact of the instrumentation changing over the record?
 
