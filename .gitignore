@@ -1,5 +1,5 @@
-# Source data is NOT in this repository. It lives in OneDrive/Dropbox and is
-# referenced by absolute path in R/00_config.R. No data file sits inside the
+# Source data is NOT in this repository. It lives in CT's Dropbox and is
+# located by settings.R (sourced by R/00_config.R). No data file sits inside the
 # project folder - keep it that way rather than relying on ignore rules.
 #
 # output/ IS tracked: results are versioned alongside the code that made them.
@@ -24,3 +24,6 @@ report_cache/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- Copies made for submission (not versioned) ----------------------------
+output/CTD_corrected_full_submission.xlsx

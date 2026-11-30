@@ -51,8 +51,8 @@ Module numbering has gaps — 04 and 07 were retired during the code audit.
 
 ## Data
 
-Source data is **not** in this repository — it lives in OneDrive/Dropbox and is
-referenced by absolute path in `R/00_config.R`. Point `PATHS` at your copies:
+Source data is **not** in this repository — it lives in CT's NERACOOS Dropbox and is
+located by `settings.R` (project root; set `SEASCOPE_DATA` in `~/.Renviron` on any machine other than CT's Windows laptop):
 
 | Key | What |
 |---|---|

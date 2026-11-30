@@ -29,18 +29,21 @@ suppressPackageStartupMessages(lapply(.pkgs, library, character.only = TRUE))
 # PROJ if you source modules from elsewhere.
 PROJ <- normalizePath(".", winslash = "/", mustWork = FALSE)
 
+# Input file locations (outside the repo) are set in settings.R at the project root.
+source(file.path(PROJ, "settings.R"))
+
 PATHS <- list(
-  ctd     = "C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/Data/Zoo Lab Data/CMTS CTD/CTD_DMC_2_combined.csv",
+  ctd     = DATA_FILES$ctd,
   # Combined sheet holds BOTH eras (DMC-2 2009-13 + CMTS 2020-25); fixed calcs
   # and updated quality flags. Same layout as the working sheet (Chl=T, Phaeo=U,
   # Quality flag=Y).
-  bottle  = "C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/Data/Zoo Lab Data/Water Sample Chlorophyll/Uber Chl A 2026 combined.xlsx",
-  satellite = "C:/Users/camer/NERACOOS Dropbox/Cameron Thompson/MBON/satellite Chlorophyll/cmts_raw_1999_2025.csv",
+  bottle  = DATA_FILES$bottle,
+  satellite = DATA_FILES$satellite,
   # Sea-Bird bottle-fire extraction (from extract_bottle_fires.R). CTD values
   # averaged over the few seconds around each bottle firing, on the UPCAST -
   # rosettes only (IraC/Bowditch), so 2018-2025. Used in 10_ to cross-check the
   # downcast-derived corrections. Module 10 skips cleanly if this is missing.
-  bottle_fires = "C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/Data/Zoo Lab Data/CMTS CTD/bottle_fires_detailed.csv",
+  bottle_fires = DATA_FILES$bottle_fires,
   out       = file.path(PROJ, "output")
 )
 dir.create(PATHS$out, showWarnings = FALSE, recursive = TRUE)
