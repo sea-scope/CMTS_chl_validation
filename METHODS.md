@@ -22,7 +22,7 @@ See **[FINDINGS.md](FINDINGS.md)** for the summary; this file documents how.
 |---|---|---|---|
 | CTD profiles | `CMTS CTD/CTD_DMC_2_combined.csv` | 2007–2025, 148 casts, 15,535 usable rows | **Downcast only** (depth strictly increasing). Compiled from Sea-Bird `.cnv` by `context/CMTS_ctd_cnv_compile.R`. |
 | Water-bottle chl | `Water Sample Chlorophyll/Uber Chl A 2026 combined.xlsx` | 2009–2013 and 2020–2025, 307 GF/F obs, 71 casts | Extracted chl + phaeopigment + size fractions. |
-| Satellite chl | `MBON/satellite Chlorophyll/cmts_raw_1999_2025.csv` | 1998–2024, 4,306 valid days | Surface chlorophyll at the station. |
+| Satellite chl | `Projects/awards/2026_MBON/2024_timeseries_analysis/satellite Chlorophyll/cmts_raw_1999_2025.csv` (moved from `MBON/` 2026-12-01) | 1998–2024, 4,306 valid days | Surface chlorophyll at the station. |
 | Bottle-fire records | `CMTS CTD/bottle_fires_detailed.csv` | 2018–2025 (rosettes only) | Produced by `extract_bottle_fires.R` from Sea-Bird `.bl` files. |
 
 ### Instruments

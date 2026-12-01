@@ -22,12 +22,13 @@ if (.Platform$OS.type == "windows") {
 ZOO_LAB_DIR <- file.path(DATA_DIR, "zoo_lab_data")
 
 ## "Cameron Thompson" Dropbox folder, one level up from DATA_DIR. The satellite
-## series is read from its MBON folder.
+## series is read from the old MBON analysis folder (Projects/awards/2026_MBON/2024_timeseries_analysis).
 CT_DROPBOX_DIR <- dirname(DATA_DIR)
 
 DATA_FILES <- list(
   ctd          = file.path(ZOO_LAB_DIR, "CMTS CTD", "CTD_DMC_2_combined.csv"),
   bottle       = file.path(ZOO_LAB_DIR, "Water Sample Chlorophyll", "Uber Chl A 2026 combined.xlsx"),
-  satellite    = file.path(CT_DROPBOX_DIR, "MBON", "satellite Chlorophyll", "cmts_raw_1999_2025.csv"),
+  satellite    = file.path(CT_DROPBOX_DIR, "Projects", "awards", "2026_MBON", "2024_timeseries_analysis",
+                          "satellite Chlorophyll", "cmts_raw_1999_2025.csv"),
   bottle_fires = file.path(ZOO_LAB_DIR, "CMTS CTD", "bottle_fires_detailed.csv")
 )
